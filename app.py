@@ -4,56 +4,31 @@ import pandas as pd
 import streamlit as st
 
 # ---------------------------------------------------------------------
-# DIAB-SCREEN — prototipe edukasi dan skrining awal berbasis BRFSS 2015
-# Model file yang diharapkan: diab_screen_model.joblib (di folder yang sama)
+# DIAB-SCREEN â€” prototipe edukasi dan skrining awal berbasis BRFSS 2015
+# Model file yang diharapkan: diab_screen_model_95trees.joblib (di folder yang sama)
 # ---------------------------------------------------------------------
 
 st.set_page_config(
     page_title="DIAB-SCREEN | Skrining Awal",
-    page_icon="🩸",
+    page_icon="ðŸ©¸",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
 
 # Warna dan tampilan responsif
 st.markdown(
-    """
-    <style>
-      :root { --red:#b5121b; --red-dark:#850d15; --pink:#fff0f0; --pink-2:#fde3e3; }
-      .stApp { background: linear-gradient(180deg, #fffafa 0%, #ffffff 36%); }
-      .block-container { max-width: 900px; padding-top: 1.4rem; padding-bottom: 3rem; }
-      h1, h2, h3 { color: #241719; }
-      .brand { color: var(--red); font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; }
-      .hero { background: linear-gradient(110deg, #b5121b, #d3323a); color: white;
-              border-radius: 20px; padding: 1.25rem 1.35rem; margin: .55rem 0 1.25rem; }
-      .hero h1 { color: white; font-size: 2rem; margin: 0 0 .3rem; }
-      .hero p { color: #fff; margin: 0; opacity: .96; }
-      .section-card { background: #fff5f5; border: 1px solid #f5d6d8;
-                      border-radius: 16px; padding: .9rem 1rem; margin: .6rem 0; }
-      .result-card { background: #fff1f1; border: 1px solid #f0c9cc;
-                     border-radius: 18px; padding: 1.2rem; margin-top: 1rem; }
-      .result-label { color: var(--red-dark); font-size: 1.55rem; font-weight: 800; }
-      div.stButton > button[kind="primary"] { background: var(--red); border-color: var(--red);
-          color: white; border-radius: 999px; min-height: 3rem; font-weight: 700; width: 100%; }
-      div.stButton > button[kind="primary"]:hover { background: var(--red-dark); border-color: var(--red-dark); }
-      [data-testid="stFormSubmitButton"] button { background: var(--red); color: white;
-          border: 0; border-radius: 999px; min-height: 3rem; font-weight: 700; width: 100%; }
-      [data-testid="stFormSubmitButton"] button:hover { background: var(--red-dark); color: white; }
-      .small-muted { color: #66585a; font-size: .9rem; }
-      footer { visibility: hidden; }
-    </style>
-    """,
+    """ <style> :root { --red:#b5121b; --red-dark:#850d15; --pink:#fff0f0; --pink-2:#fde3e3; } .stApp { background: linear-gradient(180deg, #fffafa 0%, #ffffff 36%); } .block-container { max-width: 900px; padding-top: 1.4rem; padding-bottom: 3rem; } h1, h2, h3 { color: #241719; } .brand { color: var(--red); font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; } .hero { background: linear-gradient(110deg, #b5121b, #d3323a); color: white; border-radius: 20px; padding: 1.25rem 1.35rem; margin: .55rem 0 1.25rem; } .hero h1 { color: white; font-size: 2rem; margin: 0 0 .3rem; } .hero p { color: #fff; margin: 0; opacity: .96; } .section-card { background: #fff5f5; border: 1px solid #f5d6d8; border-radius: 16px; padding: .9rem 1rem; margin: .6rem 0; } .result-card { background: #fff1f1; border: 1px solid #f0c9cc; border-radius: 18px; padding: 1.2rem; margin-top: 1rem; } .result-label { color: var(--red-dark); font-size: 1.55rem; font-weight: 800; } div.stButton > button[kind="primary"] { background: var(--red); border-color: var(--red); color: white; border-radius: 999px; min-height: 3rem; font-weight: 700; width: 100%; } div.stButton > button[kind="primary"]:hover { background: var(--red-dark); border-color: var(--red-dark); } [data-testid="stFormSubmitButton"] button { background: var(--red); color: white; border: 0; border-radius: 999px; min-height: 3rem; font-weight: 700; width: 100%; } [data-testid="stFormSubmitButton"] button:hover { background: var(--red-dark); color: white; } .small-muted { color: #66585a; font-size: .9rem; } footer { visibility: hidden; } </style> """,
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="brand">🩸 DIAB-SCREEN</div>', unsafe_allow_html=True)
+st.markdown('<div class="brand">ðŸ©¸ DIAB-SCREEN</div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="hero"><h1>Skrining Awal Diabetes</h1>'
     '<p>Masukkan informasi kesehatan untuk memperoleh hasil klasifikasi awal dan edukasi kesehatan.</p></div>',
     unsafe_allow_html=True,
 )
 
-MODEL_FILE = Path(__file__).resolve().parent / "diab_screen_model.joblib"
+MODEL_FILE = Path(__file__).resolve().parent / "diab_screen_model_95trees.joblib"
 
 @st.cache_resource(show_spinner="Memuat model DIAB-SCREEN...")
 def load_model_bundle(model_path: str):
@@ -110,7 +85,7 @@ def recommendation_for(class_id):
 
 if not MODEL_FILE.exists():
     st.error(
-        "File model belum ditemukan. Unggah **diab_screen_model.joblib** ke repository GitHub "
+        "File model belum ditemukan. Unggah **diab_screen_model_95trees.joblib** ke repository GitHub "
         "yang sama dengan file app.py."
     )
     st.stop()
@@ -120,7 +95,7 @@ try:
 except Exception as exc:
     st.error(f"Model tidak dapat dimuat: {exc}")
     st.info(
-        "Pastikan file yang diunggah adalah diab_screen_model.joblib dari Kaggle, "
+        "Pastikan file yang diunggah adalah diab_screen_model_95trees.joblib, "
         "bukan diab_screen_model_v2.joblib, dan versi scikit-learn kompatibel."
     )
     st.stop()
@@ -150,7 +125,7 @@ with st.form("diab_screen_form"):
         no_doc_cost = st.selectbox("Pernah tidak berobat karena biaya dalam 12 bulan terakhir?", list(binary_options), index=None, placeholder="Pilih jawaban")
 
     st.markdown("### 2. Indeks massa tubuh")
-    bmi = st.number_input("BMI (kg/m²)", min_value=12, max_value=98, value=25, step=1,
+    bmi = st.number_input("BMI (kg/mÂ²)", min_value=12, max_value=98, value=25, step=1,
                           help="Masukkan nilai BMI, bukan berat badan dalam kilogram.")
 
     st.markdown("### 3. Kondisi kesehatan dan karakteristik responden")
@@ -170,30 +145,30 @@ with st.form("diab_screen_form"):
         sex = st.selectbox("Jenis kelamin (kategori pada dataset)", list(sex_options), index=None, placeholder="Pilih kategori")
     with c4:
         age_options = {
-            "18–24 tahun": 1, "25–29 tahun": 2, "30–34 tahun": 3,
-            "35–39 tahun": 4, "40–44 tahun": 5, "45–49 tahun": 6,
-            "50–54 tahun": 7, "55–59 tahun": 8, "60–64 tahun": 9,
-            "65–69 tahun": 10, "70–74 tahun": 11, "75–79 tahun": 12,
+            "18â€“24 tahun": 1, "25â€“29 tahun": 2, "30â€“34 tahun": 3,
+            "35â€“39 tahun": 4, "40â€“44 tahun": 5, "45â€“49 tahun": 6,
+            "50â€“54 tahun": 7, "55â€“59 tahun": 8, "60â€“64 tahun": 9,
+            "65â€“69 tahun": 10, "70â€“74 tahun": 11, "75â€“79 tahun": 12,
             "80 tahun atau lebih": 13,
         }
         age = st.selectbox("Kelompok usia", list(age_options), index=None, placeholder="Pilih kelompok usia")
         education_options = {
             "Tidak pernah sekolah / TK saja": 1,
-            "Kelas 1–8": 2,
-            "Kelas 9–11": 3,
+            "Kelas 1â€“8": 2,
+            "Kelas 9â€“11": 3,
             "Lulus SMA atau setara": 4,
-            "Kuliah 1–3 tahun": 5,
+            "Kuliah 1â€“3 tahun": 5,
             "Kuliah 4 tahun atau lebih": 6,
         }
         education = st.selectbox("Pendidikan terakhir", list(education_options), index=None, placeholder="Pilih pendidikan")
         income_options = {
             "Di bawah $10.000": 1,
-            "$10.000–< $15.000": 2,
-            "$15.000–< $20.000": 3,
-            "$20.000–< $25.000": 4,
-            "$25.000–< $35.000": 5,
-            "$35.000–< $50.000": 6,
-            "$50.000–< $75.000": 7,
+            "$10.000â€“< $15.000": 2,
+            "$15.000â€“< $20.000": 3,
+            "$20.000â€“< $25.000": 4,
+            "$25.000â€“< $35.000": 5,
+            "$35.000â€“< $50.000": 6,
+            "$50.000â€“< $75.000": 7,
             "$75.000 atau lebih": 8,
         }
         income = st.selectbox("Kategori pendapatan tahunan (sesuai survei BRFSS, dalam USD)", list(income_options), index=None, placeholder="Pilih kategori")
@@ -285,4 +260,4 @@ if submitted:
                 st.error(f"Prediksi gagal dijalankan: {exc}")
 
 st.markdown("---")
-st.caption("DIAB-SCREEN · Your Personal Health Space")
+st.caption("DIAB-SCREEN Â· Your Personal Health Space")
